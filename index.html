@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Shoniii Monniii 💖</title>
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Fonts: Inter (UI), Great Vibes (Old Script), Dancing Script (New Letter Font) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Great+Vibes&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom CSS for a soft, dreamy look */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #FAD0E1 0%, #FFB6C1 100%); /* Soft pink gradient */
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .slide {
+            display: none;
+            height: 100vh;
+            width: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+            position: absolute; 
+            top: 0;
+            left: 0;
+            transition: opacity 0.5s ease-in-out;
+            opacity: 0;
+            place-content: center; 
+        }
+        .slide.active {
+            display: grid;
+            opacity: 1;
+        }
+
+        /* Card styles for all main content containers */
+        .main-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            max-width: 450px;
+            width: 100%;
+            padding: 2.5rem 1.5rem;
+            border-radius: 24px;
+            box-shadow: 0 15px 30px rgba(255, 105, 180, 0.3);
+            border: 2px solid #FFC0CB;
+            position: relative; 
+            z-index: 10; 
+        }
+        
+        /* Confetti Container for Kiss Shower */
+        #confettiContainer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none; 
+            z-index: 5;
+        }
+        .kiss-particle {
+            position: absolute;
+            font-size: 1.5rem; 
+            opacity: 0;
+            transform: translateY(0);
+            animation: fall var(--duration) ease-in forwards;
+        }
+        @keyframes fall {
+            0% {
+                opacity: 1;
+                transform: translateY(-50px) translateX(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) translateX(var(--x-end)) rotate(var(--r-end));
+            }
+        }
+
+        /* Button styles */
+        .btn-primary {
+            background-color: #FF69B4; /* Hot Pink */
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #FF1493;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.6);
+        }
+        .btn-secondary {
+            background-color: #fce7f3; /* Light Pink */
+            color: #d63384;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid #FFC0CB;
+            cursor: pointer;
+        }
+        .btn-secondary:hover {
+            background-color: #fbcfe8;
+        }
+
+        /* Slide 3 specific styles (Letter) */
+        .letter-text {
+            font-family: 'Dancing Script', cursive; 
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: #4B0082; 
+            text-align: left;
+            margin-bottom: 1rem;
+        }
+        .letter-header {
+            font-family: 'Inter', sans-serif;
+            color: #FF69B4;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        /* Floating Emojis/Stickers */
+        .floating-deco {
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+        }
+        .deco-cat { top: 20px; right: 20px; font-size: 3rem; opacity: 0.8; }
+        .deco-star { top: 50px; left: 30px; font-size: 2.5rem; color: #FFD700; opacity: 0.7; }
+        .deco-cloud { bottom: 80px; right: 40px; font-size: 3rem; opacity: 0.6; }
+        .deco-heart { bottom: 30px; left: 50%; transform: translateX(-50%); font-size: 2rem; color: #FF69B4; opacity: 0.9; }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* Envelope Styling (Slide 2) */
+        .envelope-container {
+            width: 250px;
+            height: 160px;
+            background: #FFC0CB; 
+            margin: 40px auto;
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+        .envelope-container:hover {
+            transform: scale(1.05);
+        }
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: #FFB6C1; 
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top;
+            transition: transform 0.5s ease;
+        }
+        .envelope-flap.open {
+            transform: rotateX(180deg);
+        }
+        .envelope-sticker {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            z-index: 10;
+        }
+        
+        /* Slide 7: Virtual Kiss Styling */
+        #kissTarget {
+            font-size: 8rem;
+            cursor: pointer;
+            transition: transform 0.1s ease-out;
+            animation: pulse 2s infinite;
+            user-select: none;
+        }
+        #kissTarget.received {
+            animation: none;
+            transform: scale(1.1);
+            color: #d63384; 
+        }
+        #kissTarget:active {
+            transform: scale(0.9);
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Slide 4 - Flipping Cards Styles */
+        .card-container {
+            perspective: 1000px;
+            width: 100%;
+            max-width: 300px;
+            height: 180px;
+            margin: 10px auto;
+            cursor: pointer;
+        }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .card-container.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            padding: 1rem;
+            box-sizing: border-box;
+        }
+        .card-front {
+            background-color: #fff;
+            color: #333;
+            border: 2px solid #FFD1DC;
+            background-size: cover;
+            background-position: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .card-back {
+            background-color: #FFC0CB; 
+            color: #4B0082; 
+            transform: rotateY(180deg);
+            border: 2px solid #FFB6C1;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+        .progress-bar {
+            width: 0%;
+            height: 8px;
+            background-color: #FF69B4;
+            border-radius: 4px;
+            transition: width 0.5s ease-in-out;
+            margin-top: 1rem;
+        }
+
+        /* Slide 5 - Prank Button Styles */
+        #noButton {
+            position: absolute;
+            transition: all 0.2s ease-out; /* Smooth movement */
+            white-space: nowrap; 
+            z-index: 10; 
+            top: 70%; 
+            left: 50%;
+            transform: translateX(-50%);
+            width: auto;
+        }
+        .button-wrapper {
+            position: relative;
+            height: 150px; 
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 2rem;
+        }
+        .static-button {
+            transition: transform 0.1s ease;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Audio Setup -->
+<audio id="bgMusic" preload="auto" loop>
+  <source src="https://files.catbox.moe/rcztzr.mp3" type="audio/mpeg"> 
+</audio>
+
+<!-- Floating Decorations -->
+<div class="floating-deco deco-cat">🐱</div>
+<div class="floating-deco deco-star">🌟</div>
+<div class="floating-deco deco-cloud">☁️</div>
+<div class="floating-deco deco-heart">💖</div>
+
+<!-- Slide 1: Welcome -->
+<div id="slide1" class="slide active">
+    <div class="main-card flex flex-col items-center justify-center">
+        <h1 class="text-4xl font-extrabold text-[#d63384] mb-4">Hey there Birthday Girl!</h1>
+        <p class="text-xl text-gray-700 italic mb-8">I wanted to do something special just for you...</p>
+        <!-- Using mousedown to trigger play slightly earlier -->
+        <button onmousedown="startSurprise()" class="btn-primary">
+            Surprise Darling! 🤭
+        </button>
+    </div>
+</div>
+
+<!-- Slide 2: Envelope -->
+<div id="slide2" class="slide">
+    <div class="main-card flex flex-col items-center justify-center">
+        <h2 class="letter-header text-3xl mb-8">A Birthday Letter 💌</h2>
+        <p class="text-gray-600 mb-6 italic">Click to open the surprise!</p>
+        <div class="envelope-container" id="envelope">
+            <div class="envelope-flap" id="envelopeFlap"></div>
+            <div class="envelope-sticker">
+                <span id="stickerIcon">✨</span>
+            </div>
+        </div>
+        <button id="openLetterBtn" class="btn-primary" style="display:none;" onclick="showSlide(3)">
+            Special Delivery 🎁
+        </button>
+    </div>
+</div>
+
+<!-- Slide 3: Letter -->
+<div id="slide3" class="slide">
+    <div class="main-card overflow-y-auto max-h-[80vh]">
+        <div class="flex justify-between items-start mb-4">
+             <h2 class="letter-header">My Shoniii Monniii</h2>
+             <img 
+                src="https://i.ibb.co/JRpNsn2/cat-bouquet.png" 
+                alt="Cat with Bouquet Sticker" 
+                class="w-20 h-auto absolute top-[10px] right-[10px] rounded-full shadow-md z-20"
+                onerror="this.onerror=null; this.src='https://placehold.co/80x80/f8c3c3/555?text=%F0%9F%90%B1%F0%9F%92%90'"
+            />
+        </div>
+
+        <div class="text-left mt-4">
+            <p class="letter-text font-bold">My dearest kucchupucchu Jaishree,</p>
+            
+            <p class="letter-text">
+                Happiest Birthday to youu 🥰🫶🏻<br>
+                I love you soooo sooo sooo much — more than you’ll ever realise, more than I can ever put into words.
+            </p>
+
+            <p class="letter-text">
+                Meri life honestly feels blessed just because Tuu hai..<br>
+                The way you care for me, the way you make me feel seen — itna sab koi nahi karta… par tu karti hai.<br>
+                Aur isiliye tu mere liye bhot bhot bhot special hai.
+            </p>
+
+            <p class="letter-text">
+                Aaj tera din hai, meri cutu potatu princess ka day 🥰<br>
+                Aur chahe tu bole ki kuch special mat kar, mann to mera dailyy hi tujhe special feel karwane ka hota hai 😘
+            </p>
+
+            <p class="letter-text">
+                It’s your 19th birthday…<br>
+                Last year as Teenage babyydoll 🤭<br>
+                and I pray you get all the health, all the peace, and all the happiness you deserve.
+            </p>
+
+            <p class="letter-text font-bold mt-4 text-right" style="color: #d63384;">
+                Withh lots of Lovee<br>
+                Yourss Ajitesh!
+            </p>
+        </div>
+        
+        <div class="mt-8 text-center">
+             <button onclick="showSlide(4)" class="btn-primary">
+                Next Surprise! ➡️
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 4: Cards (UPDATED CONTENT) -->
+<div id="slide4" class="slide">
+    <div class="main-card flex flex-col items-center justify-center p-6">
+        <h2 class="letter-header text-3xl mb-4">Special Cards For You!</h2>
+        <p class="text-gray-600 mb-6 italic">Click each card to reveal a message!</p>
+
+        <div id="cardsWrapper" class="w-full">
+            <!-- Card 1 -->
+            <div class="card-container" data-card-id="1">
+                <div class="card-inner">
+                    <div class="card-front bg-pink-500 text-white shadow-lg">🌷 A little secret…</div>
+                    <div class="card-back">🤭 I re-read our chats because they make me smile.</div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card-container" data-card-id="2">
+                <div class="card-inner">
+                    <div class="card-front bg-purple-500 text-white shadow-lg">🫶🏻 A promise…</div>
+                    <div class="card-back">💖 I’ll always be here for you—no matter what.</div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card-container" data-card-id="3">
+                <div class="card-inner">
+                    <div class="card-front bg-yellow-500 text-white shadow-lg">🎀 A birthday wish…</div>
+                    <div class="card-back">✨ May your life stay full of joy, love, and all your dreams.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="progressBarContainer" class="w-full max-w-xs mt-6 bg-pink-100 rounded-full h-2">
+            <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+        <button id="nextBtn4" class="hidden mt-6 btn-primary" onclick="showSlide(5)">
+            Keep the Surprises Coming! 🎉
+        </button>
+    </div>
+</div>
+
+<!-- Slide 5: Will You Be (Prank - UPDATED EMOJI) -->
+<div id="slide5" class="slide">
+    <div class="main-card flex flex-col items-center justify-center">
+        <h2 class="letter-header text-2xl mb-8">One More Thing... 😼</h2>
+        <p class="text-xl text-gray-700 mb-8 font-semibold">Will you stay my Shonaaa Forever?</p>
+        <div class="button-wrapper">
+            <button onclick="showSlide(6)" class="btn-primary static-button absolute left-10 top-10 transform -translate-x-1/2">
+                YES! 💖
+            </button>
+            <button onclick="showSlide(6)" class="btn-primary static-button absolute right-10 top-10 transform translate-x-1/2 bg-purple-500 hover:bg-purple-600">
+                Ofcourse ji! 👯‍♀️
+            </button>
+            <button id="noButton" 
+                    class="btn-primary bg-red-400 hover:bg-red-500" 
+                    ontouchstart="moveNoButton()" 
+                    onmouseover="moveNoButton()" 
+                    onclick="moveNoButton()">
+                No 🫠
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 6: Keyboard Challenge -->
+<div id="slide6" class="slide">
+    <div class="main-card flex flex-col items-center justify-center">
+        <h2 class="letter-header text-3xl mb-6">Quick Challenge! 🧐</h2>
+        <p class="text-xl text-gray-700 mb-4">Look at your keyboard...</p>
+        <div class="bg-gray-100 p-6 rounded-lg border-2 border-pink-200 mb-6 w-full">
+            <p class="text-lg font-bold text-purple-600">Look between <br><span class="text-4xl">Y</span> and <span class="text-4xl">I</span></p>
+        </div>
+        <button onclick="revealKeyboard()" id="keyboardBtn" class="btn-primary">
+            Okay, I looked!
+        </button>
+        <p id="keyboardReveal" class="hidden text-3xl font-bold text-[#FF69B4] mt-6 animate-bounce">
+            It's U! 🫵💖
+        </p>
+        <button id="nextBtn6" class="hidden mt-6 btn-primary" onclick="showSlide(7)">
+            Grand Finale! 🥳
+        </button>
+    </div>
+</div>
+
+<!-- Slide 7: The Finale (UPDATED BUTTONS) -->
+<div id="slide7" class="slide">
+    <div id="confettiContainer"></div> 
+    <div class="main-card flex flex-col items-center justify-center">
+        <h2 class="letter-header text-3xl mb-6">The Grand Finale! A Smooch 💋</h2>
+        <p class="text-xl text-gray-700 mb-8">Touch or Click the heart below to receive your birthday kiss!</p>
+        <div id="kissTarget" onclick="receiveKiss()" ontouchstart="receiveKiss()">
+            ❤️
+        </div>
+        <p id="kissMessage" class="hidden text-2xl font-bold text-pink-600 mt-6 animate-pulse">
+            Mwah! Happy Birthday, Shonaaa! 🎂
+        </p>
+        <div id="finaleButtons" class="hidden mt-8 flex flex-col items-center gap-4">
+            <button onclick="resetKiss()" class="btn-secondary">
+                Reset Kiss! 🔄
+            </button>
+            
+            <button onclick="location.reload()" class="btn-primary bg-purple-500 hover:bg-purple-600">
+                Replay Whole Gift 🔁
+            </button>
+            
+            <p class="text-gray-500 italic text-sm mt-4">You reached the end of the surprise!</p>
+        </div>
+    </div>
+</div>
+
+
+<script>
+const envelope = document.getElementById('envelope');
+const envelopeFlap = document.getElementById('envelopeFlap');
+const openLetterBtn = document.getElementById('openLetterBtn');
+const stickerIcon = document.getElementById('stickerIcon');
+const cardContainers = document.querySelectorAll('.card-container');
+const progressBar = document.getElementById('progressBar');
+let flippedCardsCount = 0;
+const totalCards = cardContainers.length;
+
+// --- Finale Logic ---
+function triggerKissShower() {
+    const confettiContainer = document.getElementById('confettiContainer');
+    if (!confettiContainer) return;
+    const count = 35; 
+    for (let i = 0; i < count; i++) {
+        const particle = document.createElement('div');
+        particle.textContent = '💋';
+        particle.classList.add('kiss-particle');
+        const startX = Math.random() * 100;
+        const endX = (Math.random() - 0.5) * 300; 
+        const rotEnd = Math.random() * 720; 
+        const duration = Math.random() * 2 + 2; 
+        const delay = Math.random() * 0.8;
+        particle.style.left = `${startX}%`;
+        particle.style.setProperty('--duration', `${duration}s`);
+        particle.style.animationDelay = `${delay}s`;
+        particle.style.setProperty('--x-end', `${endX}px`);
+        particle.style.setProperty('--r-end', `${rotEnd}deg`);
+        confettiContainer.appendChild(particle);
+        particle.addEventListener('animationend', () => {
+            particle.remove();
+        });
+    }
+}
+function receiveKiss() {
+    const target = document.getElementById('kissTarget');
+    const message = document.getElementById('kissMessage');
+    const finaleButtons = document.getElementById('finaleButtons');
+    triggerKissShower();
+    if (!target.classList.contains('received')) {
+        target.classList.add('received');
+        target.textContent = '😘';
+        message.classList.remove('hidden');
+        finaleButtons.classList.remove('hidden');
+    }
+}
+function resetKiss() {
+    document.getElementById('kissTarget').classList.remove('received');
+    document.getElementById('kissTarget').textContent = '❤️';
+    document.getElementById('kissMessage').classList.add('hidden');
+    document.getElementById('finaleButtons').classList.add('hidden');
+}
+
+// --- Keyboard Logic ---
+function revealKeyboard() {
+    document.getElementById('keyboardBtn').style.display = 'none';
+    document.getElementById('keyboardReveal').classList.remove('hidden');
+    document.getElementById('nextBtn6').classList.remove('hidden'); 
+}
+
+// --- Prank Logic ---
+function moveNoButton() {
+    const button = document.getElementById('noButton');
+    const newLeft = Math.random() * 80 + 10; 
+    const newTop = Math.random() * 80 + 10;  
+    button.style.left = `${newLeft}%`;
+    button.style.top = `${newTop}%`;
+    button.style.transform = `translate(-50%, -50%)`; 
+}
+
+// --- Card Logic ---
+function checkCardCompletion() {
+    const nextBtn = document.getElementById('nextBtn4');
+    if (flippedCardsCount === totalCards) {
+        nextBtn.classList.remove('hidden');
+    }
+}
+cardContainers.forEach(card => {
+    card.addEventListener('click', () => {
+        if (!card.classList.contains('flipped')) {
+            card.classList.add('flipped');
+            flippedCardsCount++;
+            const progress = (flippedCardsCount / totalCards) * 100;
+            progressBar.style.width = `${progress}%`;
+            checkCardCompletion();
+            card.style.pointerEvents = 'none'; 
+        }
+    });
+});
+
+// --- General ---
+function startSurprise() {
+    const music = document.getElementById('bgMusic');
+    if (music) {
+        music.play().catch(error => { console.log("Audio play failed", error); });
+    }
+    showSlide(2);
+}
+function showSlide(num) {
+  document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+  const slide = document.getElementById('slide' + num);
+  if (slide) slide.classList.add('active');
+  if (num === 7) resetKiss();
+}
+envelope.addEventListener('click', () => {
+    envelopeFlap.classList.add('open');
+    stickerIcon.textContent = '💖';
+    setTimeout(() => envelope.style.opacity = '0', 500);
+    setTimeout(() => {
+        openLetterBtn.style.display = 'block';
+        openLetterBtn.style.opacity = '0';
+        requestAnimationFrame(() => openLetterBtn.style.opacity = '1');
+    }, 700);
+});
+document.addEventListener('DOMContentLoaded', () => { showSlide(1); });
+</script>
+</body>
+</html>
